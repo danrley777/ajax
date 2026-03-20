@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil do GitHub com Ajax</title>
+  <link rel="preconnect" href="https://api.github.com">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <main class="page">
+    <section class="profile-card">
+      <p class="eyebrow">Exercicio Ajax</p>
+      <h1>Buscar perfil no GitHub</h1>
+      <p class="intro">
+        Os dados abaixo sao carregados dinamicamente pela API do GitHub usando
+        <code>fetch</code>, <code>async/await</code> e <code>try/catch</code>.
+      </p>
+
+      <form class="search-form" id="search-form">
+        <label for="username" class="search-label">Nome de usuario</label>
+        <div class="search-row">
+          <input
+            id="username"
+            name="username"
+            type="text"
+            placeholder="Digite um usuario do GitHub"
+            autocomplete="off"
+            required
+          >
+          <button type="submit">Buscar</button>
+        </div>
+      </form>
+
+      <p id="status" class="status" aria-live="polite"></p>
+
+      <div class="profile" id="profile" hidden>
+        <img id="avatar" class="profile-avatar" src="" alt="">
+        <h2 id="name" class="profile-name"></h2>
+        <p id="login" class="profile-username"></p>
+        <p id="bio" class="profile-bio"></p>
+
+        <ul class="numbers">
+          <li class="numbers-item">
+            <span>Repositorios</span>
+            <strong id="repos"></strong>
+          </li>
+          <li class="numbers-item">
+            <span>Seguidores</span>
+            <strong id="followers"></strong>
+          </li>
+          <li class="numbers-item">
+            <span>Seguindo</span>
+            <strong id="following"></strong>
+          </li>
+        </ul>
+
+        <a id="profile-link" class="profile-link" href="#" target="_blank" rel="noopener noreferrer">
+          Ver no GitHub
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
